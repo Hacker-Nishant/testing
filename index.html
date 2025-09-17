@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple GET & POST Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #333;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      width: 300px;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      background: #007BFF;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e9ecef;
+      border-radius: 5px;
+      width: 320px;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <h1>GET & POST Demo</h1>
+
+  <!-- GET section -->
+  <div class="card">
+    <h3>GET Data</h3>
+    <input type="text" id="getId" placeholder="Enter ID">
+    <button onclick="getData()">GET</button>
+  </div>
+
+  <!-- POST section -->
+  <div class="card">
+    <h3>POST Data</h3>
+    <input type="text" id="postId" placeholder="Enter ID">
+    <input type="text" id="postName" placeholder="Enter Name">
+    <button onclick="postData()">POST</button>
+  </div>
+
+  <div id="output">Output will appear here...</div>
+
+  <script>
+    // Mock "database"
+    let mockDB = {
+      1: { id: 1, name: "Nishant" },
+      2: { id: 2, name: "Rahul" }
+    };
+
+    // GET function
+    function getData() {
+      let id = document.getElementById("getId").value;
+      let output = document.getElementById("output");
+
+      if (mockDB[id]) {
+        output.innerHTML = "✅ Found: " + JSON.stringify(mockDB[id]);
+      } else {
+        output.innerHTML = "❌ No data found for ID " + id;
+      }
+    }
+
+    // POST function (update or add new)
+    function postData() {
+      let id = document.getElementById("postId").value;
+      let name = document.getElementById("postName").value;
+      let output = document.getElementById("output");
+
+      if (id && name) {
+        mockDB[id] = { id: id, name: name };
+        output.innerHTML = "✅ Updated DB: " + JSON.stringify(mockDB[id]);
+      } else {
+        output.innerHTML = "⚠️ Please enter both ID and Name.";
+      }
+    }
+  </script>
+</body>
+</html>
+
+
